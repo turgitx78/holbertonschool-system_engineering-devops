@@ -1,0 +1,15 @@
+This is a design for a simple one-server web infrastructure for www.foobar.com.
+
+### Infrastructure Components:
+- **Server:** A physical or virtual machine that hosts our entire stack.
+- **Domain Name (foobar.com):** A human-readable alias for the server's IP address (8.8.8.8).
+- **DNS A-record (www):** Maps the subdomain 'www' directly to the server's IPv4 address 8.8.8.8.
+- **Web Server (Nginx):** Acts as the front-facing service to handle HTTP requests from users.
+- **Application Server:** Runs the application logic/code (e.g., Python, PHP) to generate dynamic content.
+- **Database (MySQL):** Stores and manages structured data like user accounts and posts.
+- **Protocol:** The user's browser communicates with the server using the HTTP/HTTPS protocol.
+
+### Issues with this Infrastructure:
+1. **Single Point of Failure (SPOF):** If the server or any single component (like the database) fails, the entire website goes down.
+2. **Downtime during Maintenance:** Updates or deployments require restarting services, which makes the site inaccessible to users.
+3. **Scaling:** This infrastructure cannot handle a massive increase in traffic because all resources are limited to a single machine's CPU/RAM.
